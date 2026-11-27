@@ -327,7 +327,7 @@ export default function FuelCostPage() {
   const [editForm, setEditForm] = useState({});
   const [savingEdit, setSavingEdit] = useState(false);
 
-  const handleOpenEdit = (row) => {
+  const handleEdit = (row) => {
     setEditingData(row);
 
     // Copy toàn bộ dữ liệu của dòng

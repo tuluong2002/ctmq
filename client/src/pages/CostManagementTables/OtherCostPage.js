@@ -511,7 +511,7 @@ export default function OtherCostPage() {
 
                   {/* ĐƠN VỊ NHÀ CUNG CẤP */}
 
-                  <td className="border px-2 py-1">{r.supplierUnit}</td>
+                  <td className="border px-2 py-1">{r.supplier}</td>
 
                   {/* NGÀY PHÁT SINH */}
 
