@@ -139,14 +139,14 @@ export default function VoucherListPage() {
   const handleGoToCNKLQH = () => {
     navigate("/overdue-customer-debt", { state: { user } });
   };
-  
+
   const handleGoToEmployee = () => {
     navigate("/employee-leave-advance", { state: { user } });
   };
 
   const handleGoToTripActualCost = () => {
-    navigate("/trip-actual-cost", { state: { user } }); 
-  }
+    navigate("/trip-actual-cost", { state: { user } });
+  };
 
   const [expenseTypeOptions, setExpenseTypeOptions] = useState([]);
   const [companyOptions, setCompanyOptions] = useState([]);
@@ -227,13 +227,13 @@ export default function VoucherListPage() {
   const startResizeOrigin = makeStartResize(
     () => originColWidth,
     setOriginColWidth,
-    LS_ORIGIN_COL_WIDTH,
+    LS_ORIGIN_COL_WIDTH
   );
 
   const startResizeAdjust = makeStartResize(
     () => adjustColWidth,
     setAdjustColWidth,
-    LS_ADJUST_COL_WIDTH,
+    LS_ADJUST_COL_WIDTH
   );
 
   // Load danh sách phiếu
@@ -280,7 +280,7 @@ export default function VoucherListPage() {
       await axios.post(
         `${API}/vouchers/${id}/approve-adjust`,
         {},
-        { headers: { Authorization: `Bearer ${token}` } },
+        { headers: { Authorization: `Bearer ${token}` } }
       );
 
       alert("Đã duyệt phiếu điều chỉnh");
@@ -293,10 +293,10 @@ export default function VoucherListPage() {
   // State khoảng tháng xuất excel
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportFromMonth, setExportFromMonth] = useState(
-    `${year}-${month < 10 ? "0" + month : month}`,
+    `${year}-${month < 10 ? "0" + month : month}`
   );
   const [exportToMonth, setExportToMonth] = useState(
-    `${year}-${month < 10 ? "0" + month : month}`,
+    `${year}-${month < 10 ? "0" + month : month}`
   );
 
   const [exporting, setExporting] = useState(false);
@@ -440,7 +440,7 @@ export default function VoucherListPage() {
 
   const toggleSelectOne = (id) => {
     setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
   };
 
@@ -460,7 +460,7 @@ export default function VoucherListPage() {
 
     if (
       !window.confirm(
-        `Cập nhật ngày chuyển tiền cho ${selectedIds.length} phiếu?`,
+        `Cập nhật ngày chuyển tiền cho ${selectedIds.length} phiếu?`
       )
     )
       return;
@@ -476,7 +476,7 @@ export default function VoucherListPage() {
         },
         {
           headers: { Authorization: `Bearer ${token}` },
-        },
+        }
       );
 
       alert("Cập nhật ngày chuyển tiền thành công");
@@ -578,7 +578,7 @@ export default function VoucherListPage() {
     const [keyword, setKeyword] = useState("");
 
     const filteredOptions = options.filter((o) =>
-      removeVietnameseTones(o).includes(removeVietnameseTones(keyword)),
+      removeVietnameseTones(o).includes(removeVietnameseTones(keyword))
     );
 
     const isAllChecked =
@@ -767,7 +767,7 @@ export default function VoucherListPage() {
       if (
         filters.code &&
         !removeVietnameseTones(v.voucherCode).includes(
-          removeVietnameseTones(filters.code),
+          removeVietnameseTones(filters.code)
         )
       )
         return false;
@@ -775,7 +775,7 @@ export default function VoucherListPage() {
       if (
         filters.receiver &&
         !removeVietnameseTones(v.receiverName).includes(
-          removeVietnameseTones(filters.receiver),
+          removeVietnameseTones(filters.receiver)
         )
       )
         return false;
@@ -783,14 +783,14 @@ export default function VoucherListPage() {
       if (
         filters.reason &&
         !removeVietnameseTones(v.reason).includes(
-          removeVietnameseTones(filters.reason),
+          removeVietnameseTones(filters.reason)
         )
       )
         return false;
       if (
         filters.content &&
         !removeVietnameseTones(v.transferContent).includes(
-          removeVietnameseTones(filters.content),
+          removeVietnameseTones(filters.content)
         )
       )
         return false;
@@ -822,7 +822,7 @@ export default function VoucherListPage() {
             col,
             x: rect.left,
             y: rect.bottom + 4,
-          },
+          }
     );
   };
 
@@ -1273,10 +1273,10 @@ export default function VoucherListPage() {
                             col === "select" || col === "stt"
                               ? "center"
                               : col === "amount"
-                                ? "right"
-                                : col === "transferDate" || col === "status"
-                                  ? "center"
-                                  : "left",
+                              ? "right"
+                              : col === "transferDate" || col === "status"
+                              ? "center"
+                              : "left",
                         }}
                       >
                         {(() => {
@@ -1293,7 +1293,7 @@ export default function VoucherListPage() {
                               return idx + 1;
                             case "date":
                               return new Date(v.dateCreated).toLocaleDateString(
-                                "vi-VN",
+                                "vi-VN"
                               );
                             case "userCreate":
                               return v.createByName;
@@ -1332,7 +1332,7 @@ export default function VoucherListPage() {
                                       onClick={() =>
                                         window.open(
                                           `${API}/vouchers/download/${v._id}/attachments/${i}`,
-                                          "_blank",
+                                          "_blank"
                                         )
                                       }
                                     >
@@ -1363,7 +1363,7 @@ export default function VoucherListPage() {
                             case "transferDate":
                               return v.transferDate
                                 ? new Date(v.transferDate).toLocaleDateString(
-                                    "vi-VN",
+                                    "vi-VN"
                                   )
                                 : "-";
                             case "amount":
@@ -1375,15 +1375,15 @@ export default function VoucherListPage() {
                                     v.status === "waiting_check"
                                       ? "text-yellow-600 font-semibold"
                                       : v.status === "approved"
-                                        ? "text-green-600 font-semibold"
-                                        : "text-purple-600 font-semibold"
+                                      ? "text-green-600 font-semibold"
+                                      : "text-purple-600 font-semibold"
                                   }
                                 >
                                   {v.status === "waiting_check"
                                     ? "Đang chờ duyệt"
                                     : v.status === "approved"
-                                      ? "Đã duyệt"
-                                      : "Đã điều chỉnh"}
+                                    ? "Đã duyệt"
+                                    : "Đã điều chỉnh"}
                                 </span>
                               );
 
@@ -1413,9 +1413,9 @@ export default function VoucherListPage() {
                                       v.transferDate &&
                                       !canPrintTransferredVoucher
                                         ? `Phiếu đã chuyển tiền ngày ${new Date(
-                                            v.transferDate,
+                                            v.transferDate
                                           ).toLocaleDateString(
-                                            "vi-VN",
+                                            "vi-VN"
                                           )}, không được in lại`
                                         : "In phiếu"
                                     }
@@ -1428,31 +1428,54 @@ export default function VoucherListPage() {
                                       ) {
                                         alert(
                                           `Phiếu này đã chuyển tiền ngày ${new Date(
-                                            v.transferDate,
+                                            v.transferDate
                                           ).toLocaleDateString(
-                                            "vi-VN",
-                                          )} nên không được in lại.`,
+                                            "vi-VN"
+                                          )} nên không được in lại.`
+                                        );
+                                        return;
+                                      }
+
+                                      // Mở cửa sổ ngay khi người dùng click để tránh bị chặn popup
+                                      const printWindow = window.open(
+                                        "about:blank",
+                                        "_blank"
+                                      );
+
+                                      if (!printWindow) {
+                                        alert(
+                                          "Trình duyệt đang chặn cửa sổ in. Hãy cho phép Popup!"
                                         );
                                         return;
                                       }
 
                                       try {
-                                        // GỌI API IN → AUTO APPROVE NẾU waiting_check
+                                        // Gọi API in phiếu
                                         await axios.post(
                                           `${API}/vouchers/${v._id}/print`,
+                                          {},
+                                          {
+                                            headers: {
+                                              Authorization: `Bearer ${token}`,
+                                            },
+                                          }
                                         );
 
-                                        // MỞ TRANG IN
-                                        window.open(
-                                          `/voucher/${v._id}/print`,
-                                          "_blank",
-                                        );
+                                        // API thành công thì chuyển cửa sổ sang trang in
+                                        printWindow.location.href = `/voucher/${v._id}/print`;
 
                                         load();
                                       } catch (err) {
+                                        console.error(
+                                          "Lỗi in phiếu:",
+                                          err.response || err
+                                        );
+
+                                        printWindow.close();
+
                                         alert(
                                           err.response?.data?.error ||
-                                            "Không in được phiếu",
+                                            "Không in được phiếu"
                                         );
                                       }
                                     }}
@@ -1619,10 +1642,10 @@ export default function VoucherListPage() {
                               col === "select" || col === "stt"
                                 ? "center"
                                 : col === "amount"
-                                  ? "right"
-                                  : col === "transferDate" || col === "status"
-                                    ? "center"
-                                    : "left",
+                                ? "right"
+                                : col === "transferDate" || col === "status"
+                                ? "center"
+                                : "left",
                           }}
                           className={
                             // highlight khác phiếu gốc
@@ -1661,7 +1684,7 @@ export default function VoucherListPage() {
 
                               case "date":
                                 return new Date(
-                                  v.dateCreated,
+                                  v.dateCreated
                                 ).toLocaleDateString("vi-VN");
 
                               case "userCreate":
@@ -1707,7 +1730,7 @@ export default function VoucherListPage() {
                                         onClick={() =>
                                           window.open(
                                             `${API}/vouchers/download/${v._id}/attachments/${i}`,
-                                            "_blank",
+                                            "_blank"
                                           )
                                         }
                                       >
@@ -1741,7 +1764,7 @@ export default function VoucherListPage() {
                               case "transferDate":
                                 return v.transferDate
                                   ? new Date(v.transferDate).toLocaleDateString(
-                                      "vi-VN",
+                                      "vi-VN"
                                     )
                                   : "-";
 
@@ -1769,15 +1792,15 @@ export default function VoucherListPage() {
                                       v.status === "waiting_check"
                                         ? "text-yellow-600 font-semibold"
                                         : v.status === "approved"
-                                          ? "text-green-600 font-semibold"
-                                          : "text-purple-600 font-semibold"
+                                        ? "text-green-600 font-semibold"
+                                        : "text-purple-600 font-semibold"
                                     }
                                   >
                                     {v.status === "waiting_check"
                                       ? "Đang chờ duyệt"
                                       : v.status === "approved"
-                                        ? "Đã duyệt"
-                                        : "Đã điều chỉnh"}
+                                      ? "Đã duyệt"
+                                      : "Đã điều chỉnh"}
                                   </span>
                                 );
 
@@ -1793,7 +1816,7 @@ export default function VoucherListPage() {
 
                                     {v.status === "waiting_check" &&
                                       user?.permissions?.includes(
-                                        "approve_voucher",
+                                        "approve_voucher"
                                       ) && (
                                         <button
                                           className="text-green-600"
