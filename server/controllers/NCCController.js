@@ -28,12 +28,21 @@ exports.getAllNCC = async (req, res) => {
       {
         $addFields: {
           sttNumber: {
-            $toInt: {
-              $replaceOne: {
-                input: "$stt",
-                find: "NCC",
-                replacement: "",
+            $convert: {
+              input: {
+                $trim: {
+                  input: {
+                    $replaceOne: {
+                      input: { $ifNull: ["$stt", ""] },
+                      find: "NCC",
+                      replacement: "",
+                    },
+                  },
+                },
               },
+              to: "int",
+              onError: 0,
+              onNull: 0,
             },
           },
         },
@@ -140,25 +149,25 @@ exports.importNCC = async (req, res) => {
       }
 
       const mst = cleanValue(
-        row.getCell(headerMap["MST người bán/MST người xuất hàng"]).value,
+        row.getCell(headerMap["MST người bán/MST người xuất hàng"]).value
       );
 
       const tenNguoiBan = cleanValue(
-        row.getCell(headerMap["Tên người bán/Tên người xuất hàng"]).value,
+        row.getCell(headerMap["Tên người bán/Tên người xuất hàng"]).value
       );
 
       const stkNganHang = cleanValue(
-        row.getCell(headerMap["STK NGÂN HÀNG"]).value,
+        row.getCell(headerMap["STK NGÂN HÀNG"]).value
       );
 
       const hangMuc = cleanValue(row.getCell(headerMap["HẠNG MỤC"]).value);
 
       const chiTietChiPhi = cleanValue(
-        row.getCell(headerMap["CHI TIẾT CHI PHÍ"]).value,
+        row.getCell(headerMap["CHI TIẾT CHI PHÍ"]).value
       );
 
       const nguoiPhuTrach = cleanValue(
-        row.getCell(headerMap["NGƯỜI PHỤ TRÁCH"]).value,
+        row.getCell(headerMap["NGƯỜI PHỤ TRÁCH"]).value
       );
 
       const xuatTu = cleanValue(row.getCell(headerMap["XUẤT TỪ"]).value);
@@ -349,7 +358,7 @@ exports.updateNCC = async (req, res) => {
       },
       {
         new: true,
-      },
+      }
     );
 
     if (!data) {
